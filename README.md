@@ -1,36 +1,39 @@
-
 # 🎬 CineSense – IMDB Movie Review Sentiment Analysis using Simple RNN
 
-CineSense is a deep learning project that predicts whether a movie review expresses positive or negative sentiment.
+**AI POWERED · MOVIE INTELLIGENCE**
 
-The application uses a **Simple Recurrent Neural Network (Simple RNN)** trained on the IMDB movie review dataset and provides an interactive interface built with Streamlit.
+CineSense is a movie review sentiment analysis application that uses a Simple Recurrent Neural Network (Simple RNN) to classify movie reviews as **Positive** or **Negative**.
+
+The project uses the IMDB movie review dataset and provides an interactive web interface built with Streamlit, allowing users to enter their own reviews and explore the model's predictions.
+
+---
 
 ## 🌟 Project Overview
 
-Understanding customer opinions is important in the entertainment industry. CineSense explores how deep learning can be used to classify movie reviews based on their sentiment.
+Understanding audience opinions is important in the movie industry. CineSense demonstrates how Natural Language Processing (NLP) and Deep Learning can be used to analyze movie reviews and identify their overall sentiment.
 
-Users can enter a movie review and receive a prediction indicating whether the review is positive or negative.
+The application takes a written movie review, preprocesses the text, and passes it to a trained Simple RNN model to predict whether the sentiment is positive or negative.
 
 ## ✨ Features
 
-- Positive and negative movie review classification.
-- Simple RNN architecture with an Embedding layer.
-- Text preprocessing and sequence padding.
-- Model training with Early Stopping.
-- Prediction using a saved trained model.
-- Interactive Streamlit web application.
-- Model score displayed with each prediction.
+- **Sentiment Classification:** Predicts positive or negative movie review sentiment.
+- **Simple RNN Model:** Uses a Recurrent Neural Network for text classification.
+- **IMDB Dataset:** Trained using 25,000 movie reviews.
+- **Text Preprocessing:** Converts text into sequences and applies padding.
+- **Interactive Web Application:** Built using Streamlit.
+- **Prediction Score:** Displays the model's score for the predicted sentiment.
+- **Sample Reviews:** Allows users to try example positive and negative reviews.
 
 ## 🧠 Model Architecture
 
-The project uses a Simple Recurrent Neural Network.
+CineSense uses a Simple Recurrent Neural Network (Simple RNN).
 
-**Architecture:**
+The model architecture consists of:
 
-1. Input Layer
-2. Embedding Layer
-3. Simple RNN Layer
-4. Dense Output Layer with Sigmoid Activation
+1. **Input Layer:** Accepts padded review sequences.
+2. **Embedding Layer:** Converts word indices into dense vector representations.
+3. **Simple RNN Layer:** Learns sequential patterns in the review text.
+4. **Dense Layer:** Uses sigmoid activation to produce a binary classification output.
 
 ### Model Configuration
 
@@ -40,33 +43,55 @@ The project uses a Simple Recurrent Neural Network.
 | Maximum Sequence Length | 500 |
 | Embedding Dimension | 128 |
 | RNN Units | 128 |
+| Output Activation | Sigmoid |
 | Optimizer | Adam |
 | Loss Function | Binary Crossentropy |
 | Batch Size | 32 |
 | Maximum Epochs | 10 |
-
-Early Stopping is used to monitor validation loss and restore the best model weights.
+| Early Stopping | Enabled |
 
 ## 📊 Dataset
 
 The project uses the IMDB Movie Reviews dataset available through TensorFlow Keras.
 
-- Training reviews: 25,000
-- Testing reviews: 25,000
-- Classification: Binary sentiment
-- Positive label: 1
-- Negative label: 0
+| Dataset | Number of Reviews |
+|---|---:|
+| Training Data | 25,000 |
+| Testing Data | 25,000 |
+| Total | 50,000 |
+
+The dataset contains movie reviews labeled as positive or negative.
 
 ## 📈 Model Performance
 
-The trained Simple RNN achieved the following test results:
+The trained Simple RNN model was evaluated on the test dataset.
 
 | Metric | Result |
 |---|---:|
 | Test Loss | 0.3965 |
-| Test Accuracy | 83.17% |
+| Test Accuracy | **83.17%** |
 
-These results represent the model's performance on the test dataset.
+The model achieved **83.17% test accuracy** on the held-out test dataset.
+
+## 🖥️ Application Screenshots
+
+### 1. CineSense Home Page
+
+The main interface where users can enter a movie review and request sentiment analysis.
+
+![CineSense Home](screenshots/cinesense-home.png)
+
+### 2. Positive Sentiment Prediction
+
+Example of a movie review classified as positive.
+
+![Positive Sentiment Prediction](screenshots/cinesense-positive.png)
+
+### 3. Negative Sentiment Prediction
+
+Example of a movie review classified as negative.
+
+![Negative Sentiment Prediction](screenshots/cinesense-negative.png)
 
 ## 🛠️ Technologies Used
 
@@ -74,9 +99,11 @@ These results represent the model's performance on the test dataset.
 - TensorFlow
 - Keras
 - NumPy
+- Pandas
+- Matplotlib
+- Seaborn
 - Scikit-learn
 - Streamlit
-- Git and GitHub
 
 ## 📂 Project Structure
 
@@ -90,19 +117,27 @@ IMDB-Sentiment-Analysis-RNN/
 │   ├── .gitkeep
 │   └── imdb_sentiment_rnn.keras
 │
+├── screenshots/
+│   ├── cinesense-home.png
+│   ├── cinesense-positive.png
+│   └── cinesense-negative.png
+│
 ├── src/
 │   ├── __init__.py
+│   ├── data_preprocessing.py
 │   ├── model.py
 │   └── prediction.py
 │
+├── .gitignore
 ├── app.py
 ├── train.py
 ├── requirements.txt
-├── README.md
-└── .gitignore
+└── README.md
 ```
 
 ## ⚙️ Installation and Setup
+
+Follow these steps to run CineSense locally.
 
 ### 1. Clone the Repository
 
@@ -110,7 +145,7 @@ IMDB-Sentiment-Analysis-RNN/
 git clone https://github.com/skhumera0202/IMDB-Sentiment-Analysis-RNN.git
 ```
 
-### 2. Navigate to the Project
+### 2. Navigate to the Project Directory
 
 ```bash
 cd IMDB-Sentiment-Analysis-RNN
@@ -136,59 +171,53 @@ python -m venv venv
 pip install -r requirements.txt
 ```
 
-## 🚀 Run the Project
-
-### Train the Model
-
-```bash
-python train.py
-```
-
-The trained model will be saved in:
-
-```text
-models/imdb_sentiment_rnn.keras
-```
-
-### Launch the Streamlit Application
+### 6. Run the Streamlit Application
 
 ```bash
 streamlit run app.py
 ```
 
-Open the local URL displayed in your terminal to use CineSense.
+The application will open in your browser.
 
-## 🖥️ Application Preview
+## 🔍 How to Use
 
-Screenshots of the CineSense application will be added here.
-
-<!-- Add screenshots here after capturing your application -->
+1. Open the CineSense application.
+2. Enter a movie review in the text area or select a sample review.
+3. Click the **Analyze** button.
+4. View the predicted sentiment.
+5. Explore the prediction score.
 
 ## 📚 Key Learnings
 
-Through this project, I explored:
+Through this project, I gained practical experience with:
 
-- Working with the IMDB movie review dataset.
-- Text preprocessing and sequence padding.
-- Word Embedding in deep learning.
-- Building and training a Simple RNN.
-- Understanding validation loss and Early Stopping.
-- Saving and loading trained TensorFlow models.
-- Integrating a deep learning model with Streamlit.
+- Understanding Simple RNN architecture.
+- Working with text data for sentiment classification.
+- Preprocessing text using word indexing and sequence padding.
+- Building and training a deep learning model using TensorFlow and Keras.
+- Evaluating a model using test data.
+- Implementing early stopping during model training.
+- Saving and loading trained models.
+- Building an interactive application using Streamlit.
+- Organizing and publishing a machine learning project using Git and GitHub.
 
-## 🔮 Future Improvements
+## 🚀 Future Improvements
 
 - Experiment with LSTM and GRU architectures.
-- Improve model performance.
-- Add more detailed prediction visualizations.
-- Deploy the application online.
+- Compare different recurrent neural network models.
+- Improve model performance through hyperparameter tuning.
+- Add more detailed sentiment analysis insights.
+- Explore deployment and application improvements.
 
 ## 👩‍💻 Author
 
 **Humera Shaikh**
 
-- GitHub: [skhumera0202](https://github.com/skhumera0202)
+- GitHub: https://github.com/skhumera0202
+- LinkedIn: https://www.linkedin.com/in/humerashaikh0202/
 
 ---
 
 ⭐ If you find this project interesting, feel free to explore the repository!
+
+**CineSense – Discover the sentiment behind every movie review.**
